@@ -1,6 +1,8 @@
 # Next experiments
 
-The RTX 5080 contended runs completed the original preprocessing comparison and repeated CUDA Graph experiments. Graph replay improved median resident-input latency; tails remained unstable. Computing decoder candidate indices once improved graph medians by 5.5–6.0% across two contended runs. Next, profile candidate reduction, compaction and NMS separately before introducing a fused kernel. Retain the same engine, thresholds, ordered detections and changed-input checks.
+The RTX 5080 fused candidate and class-offset kernels reduced resident-input median latency from approximately 1.10 ms to 0.94 ms under contention, using the same engine and suppression kernel. Isolated captured TensorRT execution is now the largest component at roughly 0.58 ms host median. Dynamic compaction and NMS finish remain the largest decoder cost. A further final-gather fusion produced only a 0.2–0.8% median change with inconsistent tails and is retained as an experiment, not the recommended path.
+
+Profile TensorRT layer execution and tactic selection before further network changes. Preserve the first-module FP32 precision choice, original model gates and detection semantics. Reducing dynamic compaction/NMS synchronization would require a separately validated design; the current tensor interface returns dynamically sized outputs.
 
 Uncontended latency still needs a dedicated window. Do not leave a load-below-3 queue active unless explicitly requested.
 ## CUDA validation

@@ -75,6 +75,7 @@ def main():
             "graph_fused": "Original capture plus fused CUDA candidate extraction; original NMS",
             "graph_fused_capture": "Capture preprocessing, TensorRT and fused candidate extraction; original NMS",
             "graph_fused_offsets": "Capture preprocessing, TensorRT, candidate extraction and class offsets; original torchvision NMS kernel",
+            "graph_fused_finish": "Same offset capture, original torchvision NMS and one final CUDA gather",
         },
     }
     rows = []
@@ -204,6 +205,10 @@ def main():
                         offset_graph.replay(),
                         fused.finish(use_offsets=True),
                     )[1],
+                    "graph_fused_finish": lambda: (
+                        offset_graph.replay(),
+                        fused.finish_fused(),
+                    )[1],
                 }
 
                 def run(candidate):
@@ -245,6 +250,12 @@ def main():
                 for field in changed_detections:
                     torch.testing.assert_close(
                         offset_actual[field], changed_detections[field], rtol=0, atol=0
+                    )
+                final_actual = fused.finish_fused()
+                stream.synchronize()
+                for field in changed_detections:
+                    torch.testing.assert_close(
+                        final_actual[field], changed_detections[field], rtol=0, atol=0
                     )
                 cp.copyto(frame, cp.asarray(host))
                 stream.synchronize()

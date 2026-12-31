@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "timing": false,
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "engine_sha256": "f9686380d0c1b32b828fa05dbaeef585f821ff73146a746e111212b172490a66",
+  "source_sha256": {
+    "tools/check_yolo_candidates.py": "2ddc557fefb143972444b4db19bf93fc0a2445141c3df031358de8c767365e01",
+    "detector_lab/yolo_fused.py": "f3ae3fb6a6fe9dc9bc27a055b21caeed3438033600937d1ef288177d008530a3",
+    "detector_lab/kernels/yolo_candidates.cu": "04caafa93a2b8e1254b98df608b5b046ef942f83877edd0c6cc9c2e52b14716e"
+  },
+  "checks": [
+    {
+      "fixture": "astronaut-1080p",
+      "dense_sha256": "15d37a01142b255fa260088fe624f4c71a97791e59120757247df4510604a1e7",
+      "eligible_candidates": 9,
+      "candidate_values_exact": true,
+      "offset_boxes_exact": true,
+      "ordered_detections_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "astronaut",
+      "dense_sha256": "a10af1dcd5373ec0a3bf1a86ecd32820c3cc6c729bf6be3c2f4dc30c3969736d",
+      "eligible_candidates": 5,
+      "candidate_values_exact": true,
+      "offset_boxes_exact": true,
+      "ordered_detections_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "astronaut-padded",
+      "dense_sha256": "3020271fe03cd1a7312e5d3679057da94b65829e9a85c1eb8874476441e783e4",
+      "eligible_candidates": 8,
+      "candidate_values_exact": true,
+      "offset_boxes_exact": true,
+      "ordered_detections_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "chelsea-1080p",
+      "dense_sha256": "dc0525abc0a098314f1394d4a03c4471b24cdae95123d544df90ffcba34fa213",
+      "eligible_candidates": 10,
+      "candidate_values_exact": true,
+      "offset_boxes_exact": true,
+      "ordered_detections_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "chelsea",
+      "dense_sha256": "b793ef33e1ce0a69280f0bba8ebbbf66bd856a42a002c3dafaf9a864afc80821",
+      "eligible_candidates": 7,
+      "candidate_values_exact": true,
+      "offset_boxes_exact": true,
+      "ordered_detections_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "chelsea-padded",
+      "dense_sha256": "73cb97f7572b1826c35113ef7ce1cb4b9e6bc5ddd2c98f6a1016b2787d81e242",
+      "eligible_candidates": 10,
+      "candidate_values_exact": true,
+      "offset_boxes_exact": true,
+      "ordered_detections_exact": true,
+      "detections": 1
+    }
+  ]
+}

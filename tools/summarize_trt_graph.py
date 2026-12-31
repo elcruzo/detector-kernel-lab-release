@@ -47,6 +47,14 @@ def summarize(root):
             "graph_fused_capture",
             "graph_fused_offsets",
         },
+        base_candidates
+        | {
+            "graph_indexed",
+            "graph_fused",
+            "graph_fused_capture",
+            "graph_fused_offsets",
+            "graph_fused_finish",
+        },
     ):
         raise ValueError("Unexpected fixtures or candidates")
     expected = {

@@ -12,6 +12,14 @@ This experiment tests host submission and synchronization overhead in the real F
 | `graph` | Reused | Captured preprocessing and TensorRT | None |
 | `graph_selective` | Reused | Same capture, selective FP16 decode | None |
 | `graph_indexed` | Reused | Same capture, candidate indices computed once | None |
+| `graph_fused` | Reused | Same capture, fused candidate kernel outside capture | None |
+| `graph_fused_capture` | Reused | Captured preprocessing, network and candidate kernel | None |
+| `graph_fused_offsets` | Reused | Captured preprocessing, network, candidate kernel and class offsets | None |
+| `graph_fused_finish` | Reused | Same offset capture, with one final CUDA gather after NMS | None |
+
+The fused kernel computes class maxima, first-index labels, the confidence mask and FP32 box conversion for all 8,400 proposals. The offset kernel reduces the maximum coordinate across eligible boxes and applies the same class-offset arithmetic as torchvision. For at most 4,000 eligible candidates, the finish calls torchvision NMS directly on these offset boxes and returns the original boxes. Above that conservative limit it calls the original `batched_nms`. The final-gather variant compacts only scores and offset boxes before NMS, then copies original boxes, scores and labels into new output tensors in one CUDA launch. Its dynamic index buffers and outputs are allocated and consumed on the construction stream; their lifetimes follow that stream. Above 4,000 candidates it keeps the original finish. The CUDA suppression kernel and detection policy remain unchanged.
+
+The fixed kernel contract requires contiguous CUDA `(1, 84, 8400)` FP16 or FP32 inference output with finite values and finite box arithmetic. It holds the input and DLPack workspace owners. Construction, extraction and finish use the same stream; calls are serial and finish before workspace reuse. Returned detections own their gathered storage. This is an experimental fixed-buffer path.
 
 All candidates include CUDA NMS and a final stream wait. Input frames already reside on the GPU. File loading, upload, model construction, graph capture, and warmup are outside timing. CUDA event spans can include GPU idle time caused by host submission. They are not sums of kernel execution times.
 
@@ -59,3 +67,9 @@ The summary tool requires a successful six-fixture report and all expected candi
 The Ray runner allocated the RTX 5080 and completed a GPU inventory command. The inventory is retained in `evidence/rtx5080-preflight/gpu.txt`. This is an access check, not inference validation.
 
 The local suite ran eight tests: seven passed and the opt-in Metal test was skipped. A verifier check accepted complete sample coverage and rejected missing and duplicate samples. The subsequent RTX 5080 run passed graph capture and same-engine inference checks; its full FP16 model precision gate remained failed. See the retained reports in [RTX5080.md](RTX5080.md).
+
+## Stage profiles
+
+`tools/profile_yolo_decode.py --controls /path/to/validated-results --output /path/to/fresh-profile.json` profiles saved network output. Add `--fused-offsets` for the fused path. It inserts a completion wait after each decoder stage; those stage medians are not additive or end-to-end latency estimates. PyTorch operator profiling is a separate pass, and a missing CUDA operation trace must not be read as zero GPU cost.
+
+`tools/profile_yolo_stages.py --flex-source /path/to/flex-vision --engine /path/to/yolo.engine --output /path/to/fresh-stages.json` measures isolated captured preprocessing, TensorRT and candidate extraction, dynamic finish and complete execution. Each captured network uses a dedicated execution context. Add `--fused-finish` to the captured-stage profiler to measure the final-gather variant. Both tools produce `contended_profile` reports and must use the same allocated GPU runner as timing experiments.

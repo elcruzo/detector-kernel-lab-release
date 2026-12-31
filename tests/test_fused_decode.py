@@ -29,6 +29,7 @@ class FusedDecodeTests(unittest.TestCase):
                     fused = FusedCandidates(dense)
                     actual = fused.decode()
                     offset_actual = fused.decode(use_offsets=True)
+                    final_actual = fused.finish_fused()
                     expected = reference_decode(dense)
                     stream.synchronize()
                     for key in expected:
@@ -37,6 +38,10 @@ class FusedDecodeTests(unittest.TestCase):
                         )
                         torch.testing.assert_close(
                             offset_actual[key], expected[key], rtol=0, atol=0
+                        )
+                    for key in expected:
+                        torch.testing.assert_close(
+                            final_actual[key], expected[key], rtol=0, atol=0
                         )
                     rows = dense[0].T.float()
                     scores, labels = rows[:, 4:].max(dim=1)
@@ -64,11 +69,18 @@ class FusedDecodeTests(unittest.TestCase):
                             atol=0,
                         )
                     retained = {key: value.clone() for key, value in actual.items()}
+                    final_retained = {
+                        key: value.clone() for key, value in final_actual.items()
+                    }
                     dense.zero_()
                     fused.decode()
                     for key in actual:
                         torch.testing.assert_close(
                             actual[key], retained[key], rtol=0, atol=0
+                        )
+                    for key in final_actual:
+                        torch.testing.assert_close(
+                            final_actual[key], final_retained[key], rtol=0, atol=0
                         )
                     self.assertEqual(len(fused.views), 5)
                     self.assertIsNotNone(cp)
@@ -107,10 +119,14 @@ class FusedDecodeTests(unittest.TestCase):
                         fused.finish(use_offsets=True),
                         reference_decode(dense),
                     )
+                    final_actual = fused.finish_fused()
                     stream.synchronize()
                     for key in expected:
                         torch.testing.assert_close(
                             actual[key], expected[key], rtol=0, atol=0
+                        )
+                        torch.testing.assert_close(
+                            final_actual[key], expected[key], rtol=0, atol=0
                         )
 
 

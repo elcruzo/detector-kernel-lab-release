@@ -57,3 +57,15 @@ extern "C" __global__ void prepare_offsets(
         }
     }
 }
+
+extern "C" __global__ void gather_detections(
+    const float* boxes, const float* scores, const long long* labels,
+    const long long* candidates, const long long* selected,
+    float* out_boxes, float* out_scores, long long* out_labels, int count) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= count) return;
+    long long source = candidates[selected[i]];
+    for (int j = 0; j < 4; ++j) out_boxes[4 * i + j] = boxes[4 * source + j];
+    out_scores[i] = scores[source];
+    out_labels[i] = labels[source];
+}
