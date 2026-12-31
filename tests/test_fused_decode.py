@@ -15,9 +15,10 @@ class FusedDecodeTests(unittest.TestCase):
         stream = torch.cuda.Stream()
         with torch.inference_mode(), torch.cuda.stream(stream):
             for dtype in (torch.float16, torch.float32):
-                for active in (0, 1, 12, 1000):
+                for active in (0, 1, 12, 1000, 4100):
                     dense = torch.rand((1, 84, 8400), generator=generator)
-                    dense[:, :4] = dense[:, :4] * 640 - 80
+                    dense[:, :2] = dense[:, :2] * 640 - 80
+                    dense[:, 2:4] *= 160
                     dense[:, 4:] *= 0.49
                     chosen = torch.randperm(8400, generator=generator)[:active]
                     classes = torch.randint(80, (active,), generator=generator)
@@ -27,11 +28,15 @@ class FusedDecodeTests(unittest.TestCase):
                     dense = dense.to(device="cuda", dtype=dtype)
                     fused = FusedCandidates(dense)
                     actual = fused.decode()
+                    offset_actual = fused.decode(use_offsets=True)
                     expected = reference_decode(dense)
                     stream.synchronize()
                     for key in expected:
                         torch.testing.assert_close(
                             actual[key], expected[key], rtol=0, atol=0
+                        )
+                        torch.testing.assert_close(
+                            offset_actual[key], expected[key], rtol=0, atol=0
                         )
                     rows = dense[0].T.float()
                     scores, labels = rows[:, 4:].max(dim=1)
@@ -47,6 +52,17 @@ class FusedDecodeTests(unittest.TestCase):
                         (fused.mask, scores >= 0.5),
                     ):
                         torch.testing.assert_close(got, want, rtol=0, atol=0)
+                    indices = torch.where(scores >= 0.5)[0]
+                    if indices.numel():
+                        kept_boxes = boxes.index_select(0, indices)
+                        kept_labels = labels.index_select(0, indices)
+                        offsets = kept_labels.float() * (kept_boxes.max() + 1)
+                        torch.testing.assert_close(
+                            fused.offset_boxes.index_select(0, indices),
+                            kept_boxes + offsets[:, None],
+                            rtol=0,
+                            atol=0,
+                        )
                     retained = {key: value.clone() for key, value in actual.items()}
                     dense.zero_()
                     fused.decode()
@@ -76,16 +92,21 @@ class FusedDecodeTests(unittest.TestCase):
                 )
                 fused = FusedCandidates(dense)
                 fused.extract()
+                fused.prepare_offsets()
                 stream.synchronize()
                 graph = torch.cuda.CUDAGraph()
                 with torch.cuda.graph(graph, stream=stream):
                     fused.extract()
+                    fused.prepare_offsets()
                 for changed in (False, True):
                     if changed:
                         dense[0, 4:7, :64] = 0
                         dense[0, 8, 64:128] = 0.75
                     graph.replay()
-                    actual, expected = fused.finish(), reference_decode(dense)
+                    actual, expected = (
+                        fused.finish(use_offsets=True),
+                        reference_decode(dense),
+                    )
                     stream.synchronize()
                     for key in expected:
                         torch.testing.assert_close(

@@ -74,6 +74,7 @@ def main():
             "graph_indexed": "Same capture with one candidate-index calculation outside graph",
             "graph_fused": "Original capture plus fused CUDA candidate extraction; original NMS",
             "graph_fused_capture": "Capture preprocessing, TensorRT and fused candidate extraction; original NMS",
+            "graph_fused_offsets": "Capture preprocessing, TensorRT, candidate extraction and class offsets; original torchvision NMS kernel",
         },
     }
     rows = []
@@ -100,8 +101,14 @@ def main():
                 fixed_context = consumer.engine.create_execution_context()
                 graph_context = consumer.engine.create_execution_context()
                 fused_context = consumer.engine.create_execution_context()
+                offset_context = consumer.engine.create_execution_context()
                 fused = FusedCandidates(head)
-                for context in (fixed_context, graph_context, fused_context):
+                for context in (
+                    fixed_context,
+                    graph_context,
+                    fused_context,
+                    offset_context,
+                ):
                     if context is None:
                         raise RuntimeError("Execution context creation failed")
                     if not context.set_tensor_address("image", tensor.data.ptr):
@@ -128,7 +135,9 @@ def main():
                     enqueue(fixed_context)
                     enqueue(graph_context)
                     enqueue(fused_context)
+                    enqueue(offset_context)
                     fused.extract()
+                    fused.prepare_offsets()
                 stream.synchronize()
                 graph = torch.cuda.CUDAGraph()
                 with torch.cuda.graph(graph, stream=stream):
@@ -139,6 +148,12 @@ def main():
                     preprocess()
                     enqueue(fused_context)
                     fused.extract()
+                offset_graph = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(offset_graph, stream=stream):
+                    preprocess()
+                    enqueue(offset_context)
+                    fused.extract()
+                    fused.prepare_offsets()
                 graph.replay()
                 stream.synchronize()
                 np.testing.assert_array_equal(cp.asnumpy(tensor), expected)
@@ -148,6 +163,10 @@ def main():
                     captured_head, reference_head, rtol=0, atol=0
                 )
                 fused_graph.replay()
+                stream.synchronize()
+                torch.testing.assert_close(head, reference_head, rtol=0, atol=0)
+                np.testing.assert_array_equal(cp.asnumpy(tensor), expected)
+                offset_graph.replay()
                 stream.synchronize()
                 torch.testing.assert_close(head, reference_head, rtol=0, atol=0)
                 np.testing.assert_array_equal(cp.asnumpy(tensor), expected)
@@ -181,6 +200,10 @@ def main():
                         fused_graph.replay(),
                         fused.finish(),
                     )[1],
+                    "graph_fused_offsets": lambda: (
+                        offset_graph.replay(),
+                        fused.finish(use_offsets=True),
+                    )[1],
                 }
 
                 def run(candidate):
@@ -213,6 +236,15 @@ def main():
                 for field in changed_detections:
                     torch.testing.assert_close(
                         changed_actual[field], changed_detections[field], rtol=0, atol=0
+                    )
+                offset_graph.replay()
+                stream.synchronize()
+                torch.testing.assert_close(head, changed_reference, rtol=0, atol=0)
+                offset_actual = fused.finish(use_offsets=True)
+                stream.synchronize()
+                for field in changed_detections:
+                    torch.testing.assert_close(
+                        offset_actual[field], changed_detections[field], rtol=0, atol=0
                     )
                 cp.copyto(frame, cp.asarray(host))
                 stream.synchronize()

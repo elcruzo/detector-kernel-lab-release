@@ -32,3 +32,28 @@ extern "C" __global__ void extract_candidates(
     labels[i] = label;
     mask[i] = best >= 0.5f;
 }
+
+extern "C" __global__ void prepare_offsets(
+    const float* boxes, const long long* labels,
+    const bool* mask, float* offset_boxes) {
+    __shared__ float maxima[256];
+    int t = threadIdx.x;
+    float maximum = -3.402823466e+38F;
+    for (int i = t; i < 8400; i += 256) {
+        if (mask[i]) {
+            for (int j = 0; j < 4; ++j) maximum = fmaxf(maximum, boxes[4 * i + j]);
+        }
+    }
+    maxima[t] = maximum;
+    __syncthreads();
+    for (int stride = 128; stride > 0; stride /= 2) {
+        if (t < stride) maxima[t] = fmaxf(maxima[t], maxima[t + stride]);
+        __syncthreads();
+    }
+    for (int i = t; i < 8400; i += 256) {
+        if (mask[i]) {
+            float offset = static_cast<float>(labels[i]) * (maxima[0] + 1.0f);
+            for (int j = 0; j < 4; ++j) offset_boxes[4 * i + j] = boxes[4 * i + j] + offset;
+        }
+    }
+}
