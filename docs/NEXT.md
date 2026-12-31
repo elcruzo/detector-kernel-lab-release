@@ -15,4 +15,3 @@ TensorRT documents CUDA Graphs and enqueue overhead in its [performance guide](h
 ## Camera pipeline
 
 Measure decode, upload, preprocessing, inference, and output delivery together. Test GPU resident decode and region selection if those stages dominate. NVIDIA documents custom preprocessing and ROI support in [DeepStream](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_plugin_gst-nvdspreprocess.html). Use a representative stream and report dropped frames and power alongside latency.
-
