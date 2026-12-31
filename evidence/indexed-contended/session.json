@@ -1,0 +1,18 @@
+{
+  "timing_condition": "contended_full",
+  "clean_timing": false,
+  "load_before": [
+    38.5869140625,
+    38.9677734375,
+    38.603515625
+  ],
+  "load_after": [
+    38.91650390625,
+    38.98876953125,
+    38.6923828125
+  ],
+  "coordination_max_load": 1000.0,
+  "returncode": 0,
+  "gpu": "NVIDIA GeForce RTX 5080, 620.85.02, 16303 MiB",
+  "samples": 48000
+}

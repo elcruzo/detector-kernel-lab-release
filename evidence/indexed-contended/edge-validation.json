@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "device": "NVIDIA GeForce RTX 5080",
+  "tests_run": 2,
+  "reference": "reference_decode",
+  "candidate": "indexed_decode",
+  "comparison": "Exact ordered boxes, scores and labels; rtol=0, atol=0",
+  "dtypes": [
+    "float16",
+    "float32"
+  ],
+  "active_candidate_counts": [
+    0,
+    1,
+    12,
+    1000
+  ],
+  "edge_cases": [
+    "No candidates",
+    "Single candidate",
+    "Confidence threshold exactly 0.5",
+    "Representable score immediately below threshold",
+    "Equal class scores",
+    "Overlapping boxes and NMS ties"
+  ],
+  "test_source_sha256": "ebfa33b36156214c69d04de17a089f7d1e79c82a190da68f3ed0cc88c2ee6ee8",
+  "decoder_sha256": "7fef36616bd04d9059b6862f596c2989fe0ee301c28bc51dbc7e30f5f9d0db2f",
+  "worker_exit_status": 0,
+  "elapsed_seconds": 53.314
+}

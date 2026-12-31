@@ -1,6 +1,6 @@
 # Fixed YOLO CUDA Graph experiment
 
-This experiment tests host submission and synchronization overhead in the real Flex Vision YOLO pipeline. It does not change the network, precision, confidence threshold, or NMS policy. [RTX 5080 graph validation](RTX5080.md) passed exact same-engine checks. The original all-FP16 model failed its precision gate. The first-module FP32 variant passed the original checks and exact graph validation. Clean performance results remain pending; the separately labelled contended diagnostic is recorded in RTX5080.md.
+This experiment tests host submission and synchronization overhead in the real Flex Vision YOLO pipeline. It does not change the network, precision, confidence threshold, or NMS policy. [RTX 5080 graph validation](RTX5080.md) passed exact same-engine checks. The original all-FP16 model failed its precision gate. The first-module FP32 variant passed the original checks and exact graph validation. Full contended results and repeated comparisons are recorded in RTX5080.md. Clean performance remains unmeasured.
 
 ## Comparisons
 
@@ -11,6 +11,7 @@ This experiment tests host submission and synchronization overhead in the real F
 | `fixed_queued` | Reused | Same raw kernel and enqueue | None |
 | `graph` | Reused | Captured preprocessing and TensorRT | None |
 | `graph_selective` | Reused | Same capture, selective FP16 decode | None |
+| `graph_indexed` | Reused | Same capture, candidate indices computed once | None |
 
 All candidates include CUDA NMS and a final stream wait. Input frames already reside on the GPU. File loading, upload, model construction, graph capture, and warmup are outside timing. CUDA event spans can include GPU idle time caused by host submission. They are not sums of kernel execution times.
 
@@ -44,6 +45,8 @@ python "$LAB/tools/ray_run.py" \
 "$PROJECT_PYTHON" "$LAB/tools/summarize_trt_graph.py" \
   "$RESULTS/graph" --output "$RESULTS/graph-summary.json"
 ```
+
+For explicitly authorized contended measurements, add `--max-load 1000` to the Ray runner and `--timing-condition contended_full` to the graph command. This retains GPU allocation and marker ownership without waiting for a load below 3. It never stops competing work.
 
 Use fresh output directories. The runner selects exactly one live node with the requested resource and uses hard node affinity. It exclusively creates the quiet marker, waits for head and worker one-minute loads below 3, and removes only its own marker on exit. It records GPU model/driver/memory, load, exit status and subprocess output. Hostnames and command paths require `--include-private-metadata`. It does not monitor interference during each sample, so inspect competing activity and repeat the run before drawing conclusions.
 

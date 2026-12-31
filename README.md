@@ -9,9 +9,9 @@ Experiments in GPU image preprocessing, detector postprocessing and inference su
 | Metal preprocessing | Measured on Apple M4 against the lab's direct kernel |
 | SSD candidate selection | Measured through pretrained SSDLite on M4 |
 | RTX 5080 YOLO | Mixed-precision TensorRT and exact graph checks passed six smoke fixtures |
-| RTX 5080 latency | 1,000-sample contended diagnostic; clean timing pending |
+| RTX 5080 latency | 148,000 contended samples; graph and decoder repeats completed |
 
-In the contended diagnostic, graph replay reduced complete host median latency from 1.51 to 1.18 ms for the person fixture and from 1.49 to 1.16 ms for the cat fixture. The worker load average was about 39. These results do not establish uncontended performance or sustained capacity. See [the RTX 5080 record](docs/RTX5080.md) for all candidates and limitations.
+Full contended runs measured graph replay with indexed candidate selection at 1.09–1.11 ms host median versus 1.50–1.53 ms for matched synchronous execution, approximately 27–28% lower. Indexed selection improved the existing graph path by 5.5–6.0% across two runs. Shared CPU load was around 39. Tails varied substantially. These results do not establish uncontended performance or sustained capacity. See [the RTX 5080 record](docs/RTX5080.md) for samples, repeats and limitations.
 
 The all-FP16 YOLO model failed a precision control. Keeping the first convolution and activation in FP32, with the remaining model and its input/output in FP16, passed the original checks. The fixtures contain two photographs and their derivatives; dataset accuracy remains unmeasured.
 
@@ -44,10 +44,10 @@ Install `.[detector]` for the PyTorch experiments. The [GPU guide](docs/GPU-HAND
 - [CUDA Graph protocol](docs/GRAPH-EXPERIMENT.md)
 - [RTX 5080 validation and diagnostic](docs/RTX5080.md)
 
-Raw samples and reports are in `evidence/`. Verify the contended diagnostic directly from the compressed evidence:
+Raw samples and reports are in `evidence/`. Verify a full contended decoder run directly from the compressed evidence:
 
 ```bash
-python tools/summarize_trt_graph.py evidence/rtx5080-contended \
+python tools/summarize_trt_graph.py evidence/indexed-contended \
   --output results-local/contended-summary.json
 ```
 

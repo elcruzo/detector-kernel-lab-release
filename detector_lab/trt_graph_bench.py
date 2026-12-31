@@ -17,6 +17,11 @@ def main():
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument(
+        "--timing-condition",
+        choices=("not_recorded", "contended_full"),
+        default="not_recorded",
+    )
     parser.add_argument("--blocks", type=int, default=10)
     parser.add_argument("--samples", type=int, default=200)
     args = parser.parse_args()
@@ -30,7 +35,7 @@ def main():
     from cpg.reference import numpy_reference
     from yolo_common import cases, pipeline, decode, detection_record
     from yolo_gpu import Consumer
-    from .yolo_decode import selective_decode
+    from .yolo_decode import indexed_decode, selective_decode
 
     args.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(4)
@@ -43,6 +48,11 @@ def main():
         "gpu": torch.cuda.get_device_name(),
         "cupy": cp.__version__,
         "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "decode_sha256": hashlib.sha256(
+            Path(__file__).with_name("yolo_decode.py").read_bytes()
+        ).hexdigest(),
+        "timing_condition": args.timing_condition,
+        "clean_timing": False if args.timing_condition == "contended_full" else None,
         "flex_revision": subprocess.check_output(
             ["git", "-C", str(args.flex_source), "rev-parse", "HEAD"], text=True
         ).strip(),
@@ -54,6 +64,7 @@ def main():
             "fixed_queued": "Same fixed buffers and kernels with only final wait",
             "graph": "Capture preprocessing and TensorRT; original decode outside graph",
             "graph_selective": "Same capture with selective FP16 decode outside graph",
+            "graph_indexed": "Same capture with one candidate-index calculation outside graph",
         },
     }
     rows = []
@@ -142,6 +153,7 @@ def main():
                     "fixed_queued": lambda: fixed(),
                     "graph": lambda: fixed(captured=True),
                     "graph_selective": lambda: fixed(captured=True, selective=True),
+                    "graph_indexed": lambda: (graph.replay(), indexed_decode(head))[1],
                 }
 
                 def run(candidate):

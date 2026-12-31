@@ -29,13 +29,17 @@ def summarize(root):
         c["fixture"] for c in report["checks"] if c["fixture"].endswith("1080p")
     }
     candidates = set(report["candidates"])
-    if len(fixtures) != 2 or candidates != {
+    base_candidates = {
         "public",
         "fixed_serial",
         "fixed_queued",
         "graph",
         "graph_selective",
-    }:
+    }
+    if len(fixtures) != 2 or candidates not in (
+        base_candidates,
+        base_candidates | {"graph_indexed"},
+    ):
         raise ValueError("Unexpected fixtures or candidates")
     expected = {
         (f, c, b, s)
