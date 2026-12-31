@@ -39,6 +39,7 @@ def summarize(root):
     if len(fixtures) != 2 or candidates not in (
         base_candidates,
         base_candidates | {"graph_indexed"},
+        base_candidates | {"graph_indexed", "graph_fused", "graph_fused_capture"},
     ):
         raise ValueError("Unexpected fixtures or candidates")
     expected = {

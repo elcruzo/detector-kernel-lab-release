@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "device": "NVIDIA GeForce RTX 5080",
+  "tests_run": 2,
+  "elapsed_seconds": 79.745,
+  "dtypes": [
+    "float16",
+    "float32"
+  ],
+  "active_candidate_counts": [
+    0,
+    1,
+    12,
+    1000
+  ],
+  "checks": [
+    "Exact candidate boxes, scores, labels and mask",
+    "Exact ordered final detections",
+    "Confidence threshold and equal-score ties",
+    "Capture replay after changed dense input",
+    "Returned outputs survive workspace reuse"
+  ],
+  "source_sha256": {
+    "tests/test_fused_decode.py": "7671704e1580da421c6f4051fd07c9bf2ab44344d0877417b7c23c04be78b9c2",
+    "detector_lab/yolo_fused.py": "1801dcf014f45542cca8711cfbe41072a8cd7f5f6cb61c4fc2664cfc76fc4420",
+    "detector_lab/kernels/yolo_candidates.cu": "d91bb6240e29ad44f064e4e7d71065f6ab8e084e3fdac87ebac88c4e3e7a1535"
+  }
+}

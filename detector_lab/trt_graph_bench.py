@@ -36,6 +36,7 @@ def main():
     from yolo_common import cases, pipeline, decode, detection_record
     from yolo_gpu import Consumer
     from .yolo_decode import indexed_decode, selective_decode
+    from .yolo_fused import FusedCandidates
 
     args.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(4)
@@ -48,6 +49,12 @@ def main():
         "gpu": torch.cuda.get_device_name(),
         "cupy": cp.__version__,
         "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "fused_source_sha256": {
+            name: hashlib.sha256(
+                (Path(__file__).parent / name).read_bytes()
+            ).hexdigest()
+            for name in ("yolo_fused.py", "kernels/yolo_candidates.cu")
+        },
         "decode_sha256": hashlib.sha256(
             Path(__file__).with_name("yolo_decode.py").read_bytes()
         ).hexdigest(),
@@ -65,6 +72,8 @@ def main():
             "graph": "Capture preprocessing and TensorRT; original decode outside graph",
             "graph_selective": "Same capture with selective FP16 decode outside graph",
             "graph_indexed": "Same capture with one candidate-index calculation outside graph",
+            "graph_fused": "Original capture plus fused CUDA candidate extraction; original NMS",
+            "graph_fused_capture": "Capture preprocessing, TensorRT and fused candidate extraction; original NMS",
         },
     }
     rows = []
@@ -90,7 +99,9 @@ def main():
                 head = torch.empty((1, 84, 8400), device="cuda", dtype=consumer.dtype)
                 fixed_context = consumer.engine.create_execution_context()
                 graph_context = consumer.engine.create_execution_context()
-                for context in (fixed_context, graph_context):
+                fused_context = consumer.engine.create_execution_context()
+                fused = FusedCandidates(head)
+                for context in (fixed_context, graph_context, fused_context):
                     if context is None:
                         raise RuntimeError("Execution context creation failed")
                     if not context.set_tensor_address("image", tensor.data.ptr):
@@ -116,11 +127,18 @@ def main():
                     preprocess()
                     enqueue(fixed_context)
                     enqueue(graph_context)
+                    enqueue(fused_context)
+                    fused.extract()
                 stream.synchronize()
                 graph = torch.cuda.CUDAGraph()
                 with torch.cuda.graph(graph, stream=stream):
                     preprocess()
                     enqueue(graph_context)
+                fused_graph = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(fused_graph, stream=stream):
+                    preprocess()
+                    enqueue(fused_context)
+                    fused.extract()
                 graph.replay()
                 stream.synchronize()
                 np.testing.assert_array_equal(cp.asnumpy(tensor), expected)
@@ -129,6 +147,10 @@ def main():
                 torch.testing.assert_close(
                     captured_head, reference_head, rtol=0, atol=0
                 )
+                fused_graph.replay()
+                stream.synchronize()
+                torch.testing.assert_close(head, reference_head, rtol=0, atol=0)
+                np.testing.assert_array_equal(cp.asnumpy(tensor), expected)
                 reference = decode(reference_head)
                 detection_record(reference, geometry, expectation)
 
@@ -154,6 +176,11 @@ def main():
                     "graph": lambda: fixed(captured=True),
                     "graph_selective": lambda: fixed(captured=True, selective=True),
                     "graph_indexed": lambda: (graph.replay(), indexed_decode(head))[1],
+                    "graph_fused": lambda: (graph.replay(), fused.decode())[1],
+                    "graph_fused_capture": lambda: (
+                        fused_graph.replay(),
+                        fused.finish(),
+                    )[1],
                 }
 
                 def run(candidate):
@@ -177,6 +204,16 @@ def main():
                 torch.testing.assert_close(
                     changed_head, changed_reference, rtol=0, atol=0
                 )
+                fused_graph.replay()
+                stream.synchronize()
+                torch.testing.assert_close(head, changed_reference, rtol=0, atol=0)
+                changed_actual = fused.finish()
+                changed_detections = decode(changed_reference)
+                stream.synchronize()
+                for field in changed_detections:
+                    torch.testing.assert_close(
+                        changed_actual[field], changed_detections[field], rtol=0, atol=0
+                    )
                 cp.copyto(frame, cp.asarray(host))
                 stream.synchronize()
                 report["checks"].append(
