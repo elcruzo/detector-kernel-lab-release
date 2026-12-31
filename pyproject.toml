@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detector-kernel-lab"
+version = "0.1.0"
+description = "GPU preprocessing and detector execution experiments"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSES/*.txt"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+metal = ["pyobjc-framework-Metal>=10; sys_platform == 'darwin'"]
+detector = ["torch>=2.8", "torchvision>=0.23", "Pillow>=11"]
+cuda12 = ["cupy-cuda12x>=13,<15"]
+cuda13 = ["cupy-cuda13x>=14,<15"]
+
+[tool.setuptools.packages.find]
+include = ["detector_lab*"]
+
+[tool.setuptools.package-data]
+detector_lab = ["kernels/*.h", "kernels/*.cu", "kernels/*.metal", "native/*.mm"]

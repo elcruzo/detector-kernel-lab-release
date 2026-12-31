@@ -1,0 +1,6 @@
+{
+  "cases": 100,
+  "mismatches": 17,
+  "strict_mismatches": 0,
+  "scope": "Quantized logits with frequent ties. Exact ordered output comparison."
+}

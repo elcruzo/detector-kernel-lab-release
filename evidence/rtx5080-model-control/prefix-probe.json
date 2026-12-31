@@ -1,0 +1,2973 @@
+{
+  "status": "completed",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "torch": "2.9.1+cu130",
+  "limits": {
+    "tensor_atol": 0.0005,
+    "dense_box_atol": 4.0,
+    "dense_box_rtol": 0.01,
+    "dense_score_atol": 0.03,
+    "dense_score_rtol": 0.03,
+    "detection_iou": 0.95,
+    "detection_score_atol": 0.03,
+    "box_score_floor": 0.01,
+    "same_engine_score_atol": 0.003,
+    "same_engine_score_rtol": 0.003,
+    "confidence": 0.5,
+    "nms_iou": 0.7,
+    "max_detections": 300
+  },
+  "modes": {
+    "fp32_prefix_0": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.288421630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.006326258182525635
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.006326258182525635,
+        "dense_sha256": "d56e3de27905dc5cc4e9bc8e63a054edb83e1cf7f90d1a183b27cbbea329d907"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": false,
+          "error": "Tensor-likes are not close!\n\nMismatched elements: 1 / 672000 (0.0%)\nGreatest absolute difference: 0.04657354950904846 at index (0, 0, 8229) (up to 0.03 allowed)\nGreatest relative difference: 0.08897633105516434 at index (0, 0, 8229) (up to 0.03 allowed)"
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9987963435152848
+          ]
+        },
+        "score_max_abs_error": 0.04657354950904846,
+        "person_proposal_8229": 0.5234375,
+        "dense_sha256": "fba33ccb97fba325e315c176d54d45a4110a6ce0eddb4f801aad5b8d522a40ef"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.82330322265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0010890960693359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0010890960693359375,
+        "dense_sha256": "56875049bd35c7300b04ceb4ba8d9a9037c5866a9c23f0dc697eab680894b4c6"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.03515625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.001049146056175232
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420488634421
+          ]
+        },
+        "score_max_abs_error": 0.001049146056175232,
+        "dense_sha256": "7ca00413b32ecc1a8586827a82880db78719926ec151f4dac662f4371cd2252c"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.7219085693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.016655802726745605
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9983594436403588
+          ]
+        },
+        "score_max_abs_error": 0.016655802726745605,
+        "dense_sha256": "9e90740e2917742dd57bec94acd6d357f2b27b3e1c285f2394a706f508a22c25"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.9510040283203125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0017636418342590332
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9992980992044825
+          ]
+        },
+        "score_max_abs_error": 0.0017636418342590332,
+        "dense_sha256": "6005940df6547994fdb999bd65010ef04c0360e6004c663038565b7a4da0bb47"
+      }
+    ],
+    "fp32_prefix_1": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.38763427734375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.004617273807525635
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.004617273807525635,
+        "dense_sha256": "006cc2e9304b6ef84e376a535c5a78a820abaf7233149bd2ef790e9ed750b95f"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 5.0516357421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 78,
+            "score_max_abs_error": 0.007511049509048462
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.007511049509048462,
+        "person_proposal_8229": 0.484375,
+        "dense_sha256": "6905b3d692fe0ce3c20d64fc0893bd8b21b956c4e4e6f1459534450f9ebcedcc"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.32330322265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0017136000096797943
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0017136000096797943,
+        "dense_sha256": "4e7e87f6383a055c16baf39dca2e25f713d1b5b6840c48b0a5cb357a0ce11618"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 4.67718505859375,
+            "background_box_limit_violations": 1,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.001415356993675232
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420488634421
+          ]
+        },
+        "score_max_abs_error": 0.001415356993675232,
+        "dense_sha256": "1d8389b9efef862513f315628b49d8593806034ddf09ac8a2c46d0d7eff1f8aa"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.60052490234375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.011223673820495605
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.011223673820495605,
+        "dense_sha256": "bda7920713d47d18e284579877f5b9679f5582e488f10d502167b51e50d63468"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.56927490234375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0017636418342590332
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986756805231406
+          ]
+        },
+        "score_max_abs_error": 0.0017636418342590332,
+        "dense_sha256": "57aa58c3741c77551a374cf8a303ae0f6ba07c0da72ca05afb91aaab43bd5746"
+      }
+    ],
+    "fp32_prefix_2": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.36236572265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.004617273807525635
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.004617273807525635,
+        "dense_sha256": "eec9fababed0193e124d946d8d361fcb94e13a5f45d24e0eac2fb0235f817fc7"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 7.079193115234375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 77,
+            "score_max_abs_error": 0.008113950490951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985986270598577
+          ]
+        },
+        "score_max_abs_error": 0.008113950490951538,
+        "person_proposal_8229": 0.46875,
+        "dense_sha256": "dcd0d81ea0f6f91b5d4713056631e9231d8538af70cba4e61e4a3e85e0406f2b"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.03204345703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0013681352138519287
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0013681352138519287,
+        "dense_sha256": "0fba4cfedadae92eb27aba92ebd14e8c8a628424ac5274602757d8563596ccf3"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.82281494140625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.0006608143448829651
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420488634421
+          ]
+        },
+        "score_max_abs_error": 0.0006608143448829651,
+        "dense_sha256": "39733df3057886673fa84111f7913ddd9c5e0802d00d48caa028ee13956b776a"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.39947509765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.011223673820495605
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.011223673820495605,
+        "dense_sha256": "1f0a1b1aa0817d59888b78f2e3df5c18a1ff1fdf9bf593b83202ec8f0741c169"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 4.133636474609375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0017636418342590332
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9992980992044825
+          ]
+        },
+        "score_max_abs_error": 0.0017636418342590332,
+        "dense_sha256": "da41517b535a8384550ec68fa040a067b6c86ac0e21919091006fc0725b596a4"
+      }
+    ],
+    "fp32_prefix_3": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 7.86236572265625,
+            "background_box_limit_violations": 1,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0016875863075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986768872883007
+          ]
+        },
+        "score_max_abs_error": 0.0016875863075256348,
+        "dense_sha256": "5fb1027d3bf85053cb3919f81fb5fc1c5fcab4a92262676db01b74539c88533c"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 4.579193115234375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 77,
+            "score_max_abs_error": 0.009464174509048462
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.009464174509048462,
+        "person_proposal_8229": 0.486328125,
+        "dense_sha256": "123977098e768c8de4fbc6161d57696f15a34278d41f55d93ae5015ea1b3a01b"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 6.07696533203125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0020656585693359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0020656585693359375,
+        "dense_sha256": "0901fc5dcb5112a73fa3e3f211a505b854895ade35c4528ba09fbe032b8d9514"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 7.82281494140625,
+            "background_box_limit_violations": 12,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.0008429437875747681
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420488634421
+          ]
+        },
+        "score_max_abs_error": 0.0008429437875747681,
+        "dense_sha256": "18fc98d94c830a81a163e8d877e387963cd33e7d6cc6ade0a8fd0f863ba09ef9"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 7.1923828125,
+            "background_box_limit_violations": 15,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.004534393548965454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999007899713011
+          ]
+        },
+        "score_max_abs_error": 0.004534393548965454,
+        "dense_sha256": "fc3cb9ba7bb00604bb288e221bc38ccf40e09bb2bc87f176c785c45dadade877"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 9.633636474609375,
+            "background_box_limit_violations": 11,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0013123750686645508
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986756805231406
+          ]
+        },
+        "score_max_abs_error": 0.0013123750686645508,
+        "dense_sha256": "c817b845c562c62ea8d246ebb43e99d91f38431496e89d4d07befcbd3467d156"
+      }
+    ],
+    "fp32_prefix_4": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.53082275390625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0013646483421325684
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986768872883007
+          ]
+        },
+        "score_max_abs_error": 0.0013646483421325684,
+        "dense_sha256": "3af04c52d1b7b1c11ff1a4a50766ff908cea7658f8c29511b6a952f39d383b6b"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 4.2772216796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 78,
+            "score_max_abs_error": 0.01953384280204773
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985986270598577
+          ]
+        },
+        "score_max_abs_error": 0.01953384280204773,
+        "person_proposal_8229": 0.458984375,
+        "dense_sha256": "3ecb74f915262148e86fc75ed6e1e50e32d80a9677ecfd2fcf89bb6682bc1fe1"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 4.53204345703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0018705427646636963
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0018705427646636963,
+        "dense_sha256": "3d578156ac14e9281c98dfefbb160743b21c8db3471725796f265027732bf2fb"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.7452392578125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.0006218999624252319
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420488634421
+          ]
+        },
+        "score_max_abs_error": 0.0006218999624252319,
+        "dense_sha256": "83fd0acb726222756b7df91554c48ef12b352579b3f4947bb2638f96c7db82c0"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.0982666015625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.003888458013534546
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.003888458013534546,
+        "dense_sha256": "e15b512284965fc794aafa48d3b5a2ef518473fb0994259746414548fdcf6f43"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.585845947265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0012753605842590332
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9992980992044825
+          ]
+        },
+        "score_max_abs_error": 0.0012753605842590332,
+        "dense_sha256": "d089b8e24460275f0dbf41bd547161229470603c9629534acf4b0fe30255a3eb"
+      }
+    ],
+    "fp32_prefix_5": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.288421630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0008512288331985474
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0008512288331985474,
+        "dense_sha256": "2f480c416a836e882fce3c0feb1056d92739642df56750745a11f2bb7e90eb45"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 5.2772216796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 77,
+            "score_max_abs_error": 0.01001235842704773
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985986270598577
+          ]
+        },
+        "score_max_abs_error": 0.01001235842704773,
+        "person_proposal_8229": 0.486328125,
+        "dense_sha256": "444145edc32a42c16d3ccfbdbc8e6e6875500c25d3e5790b0aedcdba3e5b26e2"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.67034912109375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.001475512981414795
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.001475512981414795,
+        "dense_sha256": "f8e7d0995e6497cb7b5e6651ab994289d99b5d9c596b94867a7a31d20c9322ad"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.2452392578125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "5f3ca6f0ea9d42f3982da47423e148423c716c7fc852444329be15447b50a779"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.48968505859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.004900604486465454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.004900604486465454,
+        "dense_sha256": "f0bb0ff51ad06142636654ff802cb9cecfa0a57a90246a44ac27bc7da34b93c2"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.260833740234375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0012753605842590332
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986757511523244
+          ]
+        },
+        "score_max_abs_error": 0.0012753605842590332,
+        "dense_sha256": "a42d3b289e2db90d8e583aea88a0c207693b7bd31a785bc721acc5f0b586c34a"
+      }
+    ],
+    "fp32_prefix_6": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.53082275390625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0012421011924743652
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0012421011924743652,
+        "dense_sha256": "dfb6baa5d326dfd08937f4b1ffbbee395dce5daf90b883990bab75fd0a3ab707"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.2772216796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.01220962405204773
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.01220962405204773,
+        "person_proposal_8229": 0.4716796875,
+        "dense_sha256": "01b880430bf14adbc297b98519fddc511daf6856c31cfdcaa9f149e0d4ccd184"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.3939208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0018705427646636963
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0018705427646636963,
+        "dense_sha256": "5251497e58d33fb3a75c85f95df1dbb5f46e6d50e23cf66a59af6fae977d7206"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.57470703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420634838493
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "1aced309fc6dfd9e38003af787e6a4859c1a99f72a3c234fdf61b299243e5ed0"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.65252685546875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.001482635736465454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.001482635736465454,
+        "dense_sha256": "5f9731f7beb113bd73f7a3cd7fedac47303445af6f6152fd3bf1e4f720b92a2c"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.0876922607421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "85b89d5faa8d2faea2096dcf5889b799908a47b16d4dbd0bf39489d62ae44792"
+      }
+    ],
+    "fp32_prefix_7": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.85736083984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 60,
+            "score_max_abs_error": 0.0005884766578674316
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0005884766578674316,
+        "dense_sha256": "a8ebf7a359dc3100fc357160c6b2131624a9e366eecb02d33fc228f09ef1715b"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.2772216796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.01220962405204773
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.01220962405204773,
+        "person_proposal_8229": 0.46875,
+        "dense_sha256": "f9a3d3747bfaa40d6a00036fa689eb119021080a5838953c507f7836f1fd871a"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.3939208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0018564164638519287
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0018564164638519287,
+        "dense_sha256": "106448ae050d10eab9832b7689c7dd13f035ba77bf98284675ac49023073c314"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.6383056640625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.0005189180374145508
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.0005189180374145508,
+        "dense_sha256": "26e9c9f16c7339eaf99572edb8e1a1d078164837cb16f2fe39687ced9344a9c1"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.40972900390625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.004534393548965454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.004534393548965454,
+        "dense_sha256": "da2bed0302735ef088a998a0d49f1c020f14b02e0fc86f9269e30802c073a0fd"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.087432861328125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986756805231406
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "6c6db1904e660fb59da96e09d0050128fe8298ff890877a1ef837a003795d462"
+      }
+    ],
+    "fp32_prefix_8": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.038421630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0016875863075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0016875863075256348,
+        "dense_sha256": "6c5c94deefd3783985da9cc215a1a5fbf76c9914e525a3b16a25aac1fef11174"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 4.2772216796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.00854751467704773
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.00854751467704773,
+        "person_proposal_8229": 0.4853515625,
+        "dense_sha256": "b79a034edea5af10b36ace8ab2159207558d925dfc7740b4445d3c6c15cd3c92"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.3939208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0028471052646636963
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0028471052646636963,
+        "dense_sha256": "f35fe6d611483b266d5a6e03d02abd8aaac2ae195e569a8358850d32fc706c45"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.9952392578125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "68f6bdb9e564c759403819c5ed36c99da7c0d25c45be78736dc0ca072316f006"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9710693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.004534393548965454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.004534393548965454,
+        "dense_sha256": "6905f3d95dab021366530b8706b80a10df19418b07ac8188f44d41a6fedd1889"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9626922607421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0003870725631713867
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0003870725631713867,
+        "dense_sha256": "b56e4f450ea61e902cdbeb06daabc5c762559785a52b502042788e30eb354854"
+      }
+    ],
+    "fp32_prefix_9": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.314056396484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986768872883007
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "3ac2e5d1d19d59718b9490cb1d380910c75ae26effff72d00d740f8e3db6bc58"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.28436279296875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.003604799509048462
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.003604799509048462,
+        "person_proposal_8229": 0.48046875,
+        "dense_sha256": "53a295444370fad2259b91e458f8bd0075c260f1df5b81ef935a5dbcf60bd55f"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.8939208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0010890960693359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0010890960693359375,
+        "dense_sha256": "18eb6a7d9cba72ed64d111fcedbd81a5ddf3e6884ad03552ff25cdebc2455001"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.7452392578125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "85e8daa07b9fc22bcc6674a0438f05b2cd04dca725e7495449246ee58d797f43"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.173248291015625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.005755096673965454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.005755096673965454,
+        "dense_sha256": "18032d2098e5d6485e3f89f2c228dd10d61e5103b80477ab8b5b547e5d35f7b7"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9296417236328125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "9de01aefab5f0641a0f4c00ce7d8dbea3906b69a639f34fdbf25bd93ab7ab6b1"
+      }
+    ],
+    "fp32_prefix_10": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.064056396484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0006684660911560059
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0006684660911560059,
+        "dense_sha256": "e9bd55d0a027f7e8b39afb7758c9b3d52e0a441dd87f7c3a14e4db67c8973682"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.96563720703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.005184262990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.005184262990951538,
+        "person_proposal_8229": 0.4716796875,
+        "dense_sha256": "2813f41d61d2566831ad5c7871ecf95231b365cc3e66628529f66ab7d2625462"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.03204345703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0006008148193359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0006008148193359375,
+        "dense_sha256": "9a3d4e6ac4f5bb7522296fe810eb147a37f3ed87eeb037d80a5c11e93fd5c9f7"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9952392578125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000391542911529541
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000391542911529541,
+        "dense_sha256": "c6a233080a23218201ff0eb223d86d0d2cd7cd4084a0dd88364125e5fc130884"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9719085693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0032891035079956055
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0032891035079956055,
+        "dense_sha256": "1a3787724e5e204875628310128886be124b1fd31d997b4969502f46d632d060"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.0876922607421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "89e82a1e1cce3b8f169cbbb92ea817017d329b36f564debd490f6048cba4d172"
+      }
+    ],
+    "fp32_prefix_11": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.064056396484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0006684660911560059
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0006684660911560059,
+        "dense_sha256": "e9bd55d0a027f7e8b39afb7758c9b3d52e0a441dd87f7c3a14e4db67c8973682"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.96563720703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.005184262990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.005184262990951538,
+        "person_proposal_8229": 0.4716796875,
+        "dense_sha256": "2813f41d61d2566831ad5c7871ecf95231b365cc3e66628529f66ab7d2625462"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.03204345703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0006008148193359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0006008148193359375,
+        "dense_sha256": "9a3d4e6ac4f5bb7522296fe810eb147a37f3ed87eeb037d80a5c11e93fd5c9f7"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9952392578125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000391542911529541
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000391542911529541,
+        "dense_sha256": "c6a233080a23218201ff0eb223d86d0d2cd7cd4084a0dd88364125e5fc130884"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9719085693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0032891035079956055
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0032891035079956055,
+        "dense_sha256": "1a3787724e5e204875628310128886be124b1fd31d997b4969502f46d632d060"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.0876922607421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "89e82a1e1cce3b8f169cbbb92ea817017d329b36f564debd490f6048cba4d172"
+      }
+    ],
+    "fp32_prefix_12": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.064056396484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0006684660911560059
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0006684660911560059,
+        "dense_sha256": "e9bd55d0a027f7e8b39afb7758c9b3d52e0a441dd87f7c3a14e4db67c8973682"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.96563720703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.005184262990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.005184262990951538,
+        "person_proposal_8229": 0.4716796875,
+        "dense_sha256": "2813f41d61d2566831ad5c7871ecf95231b365cc3e66628529f66ab7d2625462"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.03204345703125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0006008148193359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0006008148193359375,
+        "dense_sha256": "9a3d4e6ac4f5bb7522296fe810eb147a37f3ed87eeb037d80a5c11e93fd5c9f7"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9952392578125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000391542911529541
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000391542911529541,
+        "dense_sha256": "c6a233080a23218201ff0eb223d86d0d2cd7cd4084a0dd88364125e5fc130884"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.9719085693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0032891035079956055
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0032891035079956055,
+        "dense_sha256": "1a3787724e5e204875628310128886be124b1fd31d997b4969502f46d632d060"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.0876922607421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "89e82a1e1cce3b8f169cbbb92ea817017d329b36f564debd490f6048cba4d172"
+      }
+    ],
+    "fp32_prefix_13": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.843109130859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986768872883007
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "6b23bf74fb92a1dabaeaaa6e6b46b9703d83e08d48e009054f49c5a70f1b4e8e"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.170806884765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 77,
+            "score_max_abs_error": 0.005184262990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.005184262990951538,
+        "person_proposal_8229": 0.4716796875,
+        "dense_sha256": "1c68be0e8e33a34aa32f1e6fb08fe7e80811535a9b97bb03da3e3e033791616c"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.02294921875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0010642409324645996
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0010642409324645996,
+        "dense_sha256": "1438580f849356581c08a6c590d7d25a3178ef82399394b4873cc712a29daf51"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.59783935546875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "d6ba264f1390b9d429051224ec20ebb0d9b4fc01399c372c46d9930a2a8eed37"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.0137939453125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.003679901361465454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.003679901361465454,
+        "dense_sha256": "86366ddb05aa7983e8dccb7fcd84d9b433f90fcde329de06070e83a77fafa604"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.8475341796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9984709982625887
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "24d35bff5ad4a961d8e0077729a9bbfd5a549f3842993bc1352fa477c63f7474"
+      }
+    ],
+    "fp32_prefix_14": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.843109130859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986768872883007
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "6b23bf74fb92a1dabaeaaa6e6b46b9703d83e08d48e009054f49c5a70f1b4e8e"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.170806884765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 77,
+            "score_max_abs_error": 0.005184262990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.005184262990951538,
+        "person_proposal_8229": 0.4716796875,
+        "dense_sha256": "1c68be0e8e33a34aa32f1e6fb08fe7e80811535a9b97bb03da3e3e033791616c"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.02294921875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0010642409324645996
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0010642409324645996,
+        "dense_sha256": "1438580f849356581c08a6c590d7d25a3178ef82399394b4873cc712a29daf51"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.59783935546875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "d6ba264f1390b9d429051224ec20ebb0d9b4fc01399c372c46d9930a2a8eed37"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.0137939453125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.003679901361465454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.003679901361465454,
+        "dense_sha256": "86366ddb05aa7983e8dccb7fcd84d9b433f90fcde329de06070e83a77fafa604"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.8475341796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9984709982625887
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "24d35bff5ad4a961d8e0077729a9bbfd5a549f3842993bc1352fa477c63f7474"
+      }
+    ],
+    "fp32_prefix_15": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.843109130859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986768872883007
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "6b23bf74fb92a1dabaeaaa6e6b46b9703d83e08d48e009054f49c5a70f1b4e8e"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.170806884765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 77,
+            "score_max_abs_error": 0.005184262990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989384750818846
+          ]
+        },
+        "score_max_abs_error": 0.005184262990951538,
+        "person_proposal_8229": 0.4716796875,
+        "dense_sha256": "1c68be0e8e33a34aa32f1e6fb08fe7e80811535a9b97bb03da3e3e033791616c"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.02294921875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0010642409324645996
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0010642409324645996,
+        "dense_sha256": "1438580f849356581c08a6c590d7d25a3178ef82399394b4873cc712a29daf51"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.59783935546875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "d6ba264f1390b9d429051224ec20ebb0d9b4fc01399c372c46d9930a2a8eed37"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.0137939453125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.003679901361465454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.003679901361465454,
+        "dense_sha256": "86366ddb05aa7983e8dccb7fcd84d9b433f90fcde329de06070e83a77fafa604"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.8475341796875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9984709982625887
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "24d35bff5ad4a961d8e0077729a9bbfd5a549f3842993bc1352fa477c63f7474"
+      }
+    ],
+    "fp32_prefix_16": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.7532958984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986768872883007
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "7ecc9c5a33e72da584ece14a19635f4219713d79c7e1ad2eafc5ee7ee6721794"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.170806884765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.009090512990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.009090512990951538,
+        "person_proposal_8229": 0.4677734375,
+        "dense_sha256": "14afae18f773166e714f012d9aa0ba02c249cb80ddc0bbd24ef8534d5338b792"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.023406982421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0006008148193359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0006008148193359375,
+        "dense_sha256": "287b9502cae713c0cf9407e53939cc6a920953754d5e8c4e63544f7e15aae262"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.52801513671875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "6800a4d4ad033fe2caf53f4b9386d05b2406c586e4dc8240e09d05135067444b"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.7283935546875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.002337127923965454
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.002337127923965454,
+        "dense_sha256": "92ccaffb5296223b2f451a59ba6eefd28b2c101e97636fdebff151d702702b38"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.6519775390625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "75a24b41b5031684bfe14524ba0e5237272faed673d916e32be2312f29b88fcf"
+      }
+    ],
+    "fp32_prefix_17": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.540618896484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "63a4cfac84ba27ff2a2bd99cb925974765f420d264aeaba752763fdb9a6d9d9f"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.147796630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.007137387990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.007137387990951538,
+        "person_proposal_8229": 0.4697265625,
+        "dense_sha256": "cd9f2db957192be6ec8c89013a4bebe506b170a2b2376834a0988606cbe815a4"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.70263671875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0011688470840454102
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0011688470840454102,
+        "dense_sha256": "41e74024c36e0a7a75e83642f2436304506babb37eca2416bc04a5c40d36794a"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.52801513671875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.0004144906997680664
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.0004144906997680664,
+        "dense_sha256": "25225dd186b7118f5d80c3f7f76789757bc8cf8fcdadbc2596a1035d4b7c5380"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.7283935546875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0019463300704956055
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0019463300704956055,
+        "dense_sha256": "509735c2d05c2f33e2bb0e5b8b27a8879bc4c490257320be0e4953e2a4737718"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.5494384765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "1f228a52b0e3536defcce10ebef9e12dbe1cc1dbdad48bb21cd5e0768e5b2545"
+      }
+    ],
+    "fp32_prefix_18": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.540618896484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "63a4cfac84ba27ff2a2bd99cb925974765f420d264aeaba752763fdb9a6d9d9f"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.147796630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.007137387990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.007137387990951538,
+        "person_proposal_8229": 0.4697265625,
+        "dense_sha256": "cd9f2db957192be6ec8c89013a4bebe506b170a2b2376834a0988606cbe815a4"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.70263671875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0011688470840454102
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9989518122704019
+          ]
+        },
+        "score_max_abs_error": 0.0011688470840454102,
+        "dense_sha256": "41e74024c36e0a7a75e83642f2436304506babb37eca2416bc04a5c40d36794a"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.52801513671875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.0004144906997680664
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.0004144906997680664,
+        "dense_sha256": "25225dd186b7118f5d80c3f7f76789757bc8cf8fcdadbc2596a1035d4b7c5380"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.7283935546875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0019463300704956055
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0019463300704956055,
+        "dense_sha256": "509735c2d05c2f33e2bb0e5b8b27a8879bc4c490257320be0e4953e2a4737718"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.5494384765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "1f228a52b0e3536defcce10ebef9e12dbe1cc1dbdad48bb21cd5e0768e5b2545"
+      }
+    ],
+    "fp32_prefix_19": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.5411376953125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "d06b43b606c1e26ea79135841119c071bbe6b2baf9c0b9ffff376ab09044d1f4"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 1.170806884765625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.006160825490951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.006160825490951538,
+        "person_proposal_8229": 0.470703125,
+        "dense_sha256": "0fb364476c4b204429fcf2692060eabebe7018b81a2074d26e03d05f1f977dcb"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.56585693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0008291304111480713
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0008291304111480713,
+        "dense_sha256": "6108216db33f914950b209566f5e142e8e307c7e2f6d41fd53baeae7daa97624"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.50189208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "ac0686626d01997bff8e1d160ef1a50bb90bef61a125b834f75fe2ff5055db03"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.7523193359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.001202911138534546
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.001202911138534546,
+        "dense_sha256": "7c301479029adf551aae99cd65ca11af541e40e232c185aacdfb5c572e60c187"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.7823486328125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "d348e391c9314b5459887b04a79b1460621393e3e498852f975fe2f060e58591"
+      }
+    ],
+    "fp32_prefix_20": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.53857421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "b5724ff6e9e92844342857090ffd3dd472d7bd5511000f2aecbe0cd1675d029c"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.8502197265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.011043637990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.011043637990951538,
+        "person_proposal_8229": 0.4658203125,
+        "dense_sha256": "4a5903c323e33eff44ce9a24fd276ff538d703e428cd1ed78276cced5aef9893"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.701904296875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.001070261001586914
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.001070261001586914,
+        "dense_sha256": "7be8aa618d9955c8b583710d7f0755b8ee0ac5df42a51e26442d336c6bb1c5af"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.50189208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "bc7bcc7437f42e18e63458e8753ca823a8c5380adae6563e5dd0bc7ad825a360"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.64306640625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0008234381675720215
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0008234381675720215,
+        "dense_sha256": "9d368907f0a63574517b60c362d7a73ee9de02726dca1c716aa26545f9b92e4a"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.6663818359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "68933e80b620bfa5b9ff7b09ac37414f76b5fa6e31c0ee14419ff55418fadfe7"
+      }
+    ],
+    "fp32_prefix_21": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.53857421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "b5724ff6e9e92844342857090ffd3dd472d7bd5511000f2aecbe0cd1675d029c"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.8502197265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.011043637990951538
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.011043637990951538,
+        "person_proposal_8229": 0.4658203125,
+        "dense_sha256": "4a5903c323e33eff44ce9a24fd276ff538d703e428cd1ed78276cced5aef9893"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.701904296875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.001070261001586914
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.001070261001586914,
+        "dense_sha256": "7be8aa618d9955c8b583710d7f0755b8ee0ac5df42a51e26442d336c6bb1c5af"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.50189208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000585019588470459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000585019588470459,
+        "dense_sha256": "bc7bcc7437f42e18e63458e8753ca823a8c5380adae6563e5dd0bc7ad825a360"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.64306640625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0008234381675720215
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0008234381675720215,
+        "dense_sha256": "9d368907f0a63574517b60c362d7a73ee9de02726dca1c716aa26545f9b92e4a"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.6663818359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "68933e80b620bfa5b9ff7b09ac37414f76b5fa6e31c0ee14419ff55418fadfe7"
+      }
+    ],
+    "fp32_prefix_22": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.53857421875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.0007110238075256348
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.0007110238075256348,
+        "dense_sha256": "bf209e60b1dc98eb0a7db3331c2bef015e626173a494d07994abc5d5df3e6019"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.7227783203125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.0026829540729522705
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9991362190790957
+          ]
+        },
+        "score_max_abs_error": 0.0026829540729522705,
+        "person_proposal_8229": 0.4765625,
+        "dense_sha256": "9169b9e3c5a0a2228621b4d41bdf9a5ffa32b4b880f3c6c1e80578079dab4d39"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.701904296875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0006008148193359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0006008148193359375,
+        "dense_sha256": "e07ac70277027d9b5867092bfd26fe53e5cdf64bfb240f5b37f1367864d60d17"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.50189208984375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.000391542911529541
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.000391542911529541,
+        "dense_sha256": "1d1ec84c94ed0f91bd8949d222d9fb9f35e54d03144b9bc2670d71406326a3bc"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.650146484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.0007146298885345459
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999035041203213
+          ]
+        },
+        "score_max_abs_error": 0.0007146298885345459,
+        "dense_sha256": "adf76f2e9c3c1470b4aa7b27f61445620a8e2f52c0e9360e7c5cd1822fb05373"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.6663818359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0006440877914428711
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986599780335794
+          ]
+        },
+        "score_max_abs_error": 0.0006440877914428711,
+        "dense_sha256": "e91b0244fbef6e79326cc59e33056eaef021fa20bfabd199a03a878ac44e1c76"
+      }
+    ],
+    "fp32_prefix_23": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.00023156404495239258
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986766794197517
+          ]
+        },
+        "score_max_abs_error": 0.00023156404495239258,
+        "dense_sha256": "0b631a6d6976f946159ebe25ecd058c225704478a9d5ea41109fccd4f9baaebc"
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.2498779296875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.0002345442771911621
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9994423778709229
+          ]
+        },
+        "score_max_abs_error": 0.0002345442771911621,
+        "person_proposal_8229": 0.476806640625,
+        "dense_sha256": "44d8e0008d6fb711b60ff931121c74eaf54434d67a68ac2ff711bb0e242c4b95"
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.00019228458404541016
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999446335803897
+          ]
+        },
+        "score_max_abs_error": 0.00019228458404541016,
+        "dense_sha256": "5391a4ce02bd822c5659962b9774b34eb22dee2f231cdf22b426f975b19890f8"
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.00019413232803344727
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.00019413232803344727,
+        "dense_sha256": "fa55629c20e6bd55e8c4f67373bc292904878de139e16d4280fab578d1b320e7"
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.24993896484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.00022041797637939453
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9994178716987691
+          ]
+        },
+        "score_max_abs_error": 0.00022041797637939453,
+        "dense_sha256": "e33ec98458af60e6be498baf73494c8c8a9076854a1e84b1e841e4662809d222"
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0002421736717224121
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9993138874411462
+          ]
+        },
+        "score_max_abs_error": 0.0002421736717224121,
+        "dense_sha256": "bf60af0fce06fd43870b17f6a124ea05baedb7d96ff0fc1b68f53a029e3cc64b"
+      }
+    ]
+  },
+  "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "source_sha256": "98bc0b192eea975941d60ad29cdb093af9fc312198070a890c7d99854f193959",
+  "prefix_module_count": 23,
+  "scope": "CUDA model precision diagnostics on saved oracle inputs. No timing or dataset accuracy claim."
+}

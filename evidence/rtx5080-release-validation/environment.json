@@ -1,0 +1,11 @@
+{
+  "load": [
+    37.21484375,
+    37.583984375,
+    37.947265625
+  ],
+  "max_load": 3,
+  "cuda_visible_devices": "0",
+  "gpu": "NVIDIA GeForce RTX 5080, 620.85.02, 16303 MiB",
+  "untimed": true
+}

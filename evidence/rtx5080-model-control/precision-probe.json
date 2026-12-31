@@ -1,0 +1,478 @@
+{
+  "status": "completed",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "torch": "2.9.1+cu130",
+  "limits": {
+    "tensor_atol": 0.0005,
+    "dense_box_atol": 4.0,
+    "dense_box_rtol": 0.01,
+    "dense_score_atol": 0.03,
+    "dense_score_rtol": 0.03,
+    "detection_iou": 0.95,
+    "detection_score_atol": 0.03,
+    "box_score_floor": 0.01,
+    "same_engine_score_atol": 0.003,
+    "same_engine_score_rtol": 0.003,
+    "confidence": 0.5,
+    "nms_iou": 0.7,
+    "max_detections": 300
+  },
+  "modes": {
+    "fp16_default": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.288421630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.006326258182525635
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.006326258182525635
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": false,
+          "error": "Tensor-likes are not close!\n\nMismatched elements: 1 / 672000 (0.0%)\nGreatest absolute difference: 0.04657354950904846 at index (0, 0, 8229) (up to 0.03 allowed)\nGreatest relative difference: 0.08897633105516434 at index (0, 0, 8229) (up to 0.03 allowed)"
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9987963435152848
+          ]
+        },
+        "score_max_abs_error": 0.04657354950904846,
+        "person_proposal_8229": 0.5234375
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.82330322265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0010890960693359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0010890960693359375
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.03515625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.001049146056175232
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420488634421
+          ]
+        },
+        "score_max_abs_error": 0.001049146056175232
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.7219085693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.016655802726745605
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9983594436403588
+          ]
+        },
+        "score_max_abs_error": 0.016655802726745605
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.9510040283203125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0017636418342590332
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9992980992044825
+          ]
+        },
+        "score_max_abs_error": 0.0017636418342590332
+      }
+    ],
+    "fp16_no_reduced": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.288421630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.006326258182525635
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986181320416355
+          ]
+        },
+        "score_max_abs_error": 0.006326258182525635
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": false,
+          "error": "Tensor-likes are not close!\n\nMismatched elements: 1 / 672000 (0.0%)\nGreatest absolute difference: 0.04657354950904846 at index (0, 0, 8229) (up to 0.03 allowed)\nGreatest relative difference: 0.08897633105516434 at index (0, 0, 8229) (up to 0.03 allowed)"
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9987963435152848
+          ]
+        },
+        "score_max_abs_error": 0.04657354950904846,
+        "person_proposal_8229": 0.5234375
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.82330322265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0010890960693359375
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9988018949525358
+          ]
+        },
+        "score_max_abs_error": 0.0010890960693359375
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.03515625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.001049146056175232
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.998420488634421
+          ]
+        },
+        "score_max_abs_error": 0.001049146056175232
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.7219085693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.016655802726745605
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9983594436403588
+          ]
+        },
+        "score_max_abs_error": 0.016655802726745605
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.9510040283203125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0017636418342590332
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9992980992044825
+          ]
+        },
+        "score_max_abs_error": 0.0017636418342590332
+      }
+    ],
+    "fp16_backbone_fp32_head": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.288421630859375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.006326258182525635
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986766794197517
+          ]
+        },
+        "score_max_abs_error": 0.006326258182525635
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": false,
+          "error": "Tensor-likes are not close!\n\nMismatched elements: 1 / 672000 (0.0%)\nGreatest absolute difference: 0.04706183075904846 at index (0, 0, 8229) (up to 0.03 allowed)\nGreatest relative difference: 0.08982537686824799 at index (0, 0, 8229) (up to 0.03 allowed)"
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9994423778709229
+          ]
+        },
+        "score_max_abs_error": 0.04706183075904846,
+        "person_proposal_8229": 0.52392578125
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 3.82330322265625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.0013681352138519287
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999446335803897
+          ]
+        },
+        "score_max_abs_error": 0.0013681352138519287
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.81640625,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.001293286681175232
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9984200265122072
+          ]
+        },
+        "score_max_abs_error": 0.001293286681175232
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.7219085693359375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.016228556632995605
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9987416469974305
+          ]
+        },
+        "score_max_abs_error": 0.016228556632995605
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 2.9510040283203125,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.002251923084259033
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9993138874411462
+          ]
+        },
+        "score_max_abs_error": 0.002251923084259033
+      }
+    ],
+    "fp32_with_fp16_io": [
+      {
+        "fixture": "astronaut-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 59,
+            "score_max_abs_error": 0.00023156404495239258
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9986766794197517
+          ]
+        },
+        "score_max_abs_error": 0.00023156404495239258
+      },
+      {
+        "fixture": "astronaut",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.2498779296875,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 76,
+            "score_max_abs_error": 0.0002345442771911621
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9994423778709229
+          ]
+        },
+        "score_max_abs_error": 0.0002345442771911621,
+        "person_proposal_8229": 0.476806640625
+      },
+      {
+        "fixture": "astronaut-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 53,
+            "score_max_abs_error": 0.00019228458404541016
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.999446335803897
+          ]
+        },
+        "score_max_abs_error": 0.00019228458404541016
+      },
+      {
+        "fixture": "chelsea-1080p",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 27,
+            "score_max_abs_error": 0.00019413232803344727
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9985716583673216
+          ]
+        },
+        "score_max_abs_error": 0.00019413232803344727
+      },
+      {
+        "fixture": "chelsea",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.24993896484375,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 24,
+            "score_max_abs_error": 0.00022041797637939453
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9994178716987691
+          ]
+        },
+        "score_max_abs_error": 0.00022041797637939453
+      },
+      {
+        "fixture": "chelsea-padded",
+        "dense": {
+          "passed": true,
+          "result": {
+            "box_max_abs_error": 0.25,
+            "background_box_limit_violations": 0,
+            "relevant_proposals": 17,
+            "score_max_abs_error": 0.0002421736717224121
+          }
+        },
+        "detections": {
+          "passed": true,
+          "result": [
+            0.9993138874411462
+          ]
+        },
+        "score_max_abs_error": 0.0002421736717224121
+      }
+    ]
+  },
+  "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "source_sha256": "aaf179669e085b4bbedea0d3448bc0d0bc2a78fba205532a47a0510f063461da",
+  "scope": "CUDA model precision diagnostics on saved oracle inputs. No timing or dataset accuracy claim."
+}

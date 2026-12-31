@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "limits": {
+    "tensor_atol": 0.0005,
+    "dense_box_atol": 4.0,
+    "dense_box_rtol": 0.01,
+    "dense_score_atol": 0.03,
+    "dense_score_rtol": 0.03,
+    "detection_iou": 0.95,
+    "detection_score_atol": 0.03,
+    "box_score_floor": 0.01,
+    "same_engine_score_atol": 0.003,
+    "same_engine_score_rtol": 0.003,
+    "confidence": 0.5,
+    "nms_iou": 0.7,
+    "max_detections": 300
+  },
+  "cases": [
+    {
+      "fixture": "astronaut-1080p",
+      "input_tensor_sha256": "89570d856057ffaa643c2342ad4151336814b14bb7b1798107188ae2b53a29b1",
+      "score_max_abs_error": 0.001692652702331543,
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 2.640777587890625,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 59,
+          "score_max_abs_error": 0.001692652702331543
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9986768872883007
+        ]
+      }
+    },
+    {
+      "fixture": "astronaut",
+      "input_tensor_sha256": "907804dc9deb37b8549d007d92064c2dbd36a5e3da8f7f5e013f5724c2a46dae",
+      "score_max_abs_error": 0.006534487009048462,
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 6.3016357421875,
+          "background_box_limit_violations": 1,
+          "relevant_proposals": 78,
+          "score_max_abs_error": 0.006534487009048462
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9989384750818846
+        ]
+      }
+    },
+    {
+      "fixture": "astronaut-padded",
+      "input_tensor_sha256": "1ce7092a7b2e66ed41dc08f7ca3853145323f3acfd89d04f8439f85b9d1b5710",
+      "score_max_abs_error": 0.0035795271396636963,
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.92401123046875,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 53,
+          "score_max_abs_error": 0.0035795271396636963
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9988018949525358
+        ]
+      }
+    },
+    {
+      "fixture": "chelsea-1080p",
+      "input_tensor_sha256": "3f3a40b7c8ccbeb6fe2fff44611c3da0625fd4d34c5da35a7b88204d65ff4cea",
+      "score_max_abs_error": 0.001781567931175232,
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.140380859375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 27,
+          "score_max_abs_error": 0.001781567931175232
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9982694993882296
+        ]
+      }
+    },
+    {
+      "fixture": "chelsea",
+      "input_tensor_sha256": "974d4ca265c7c1755efd2e3580bff21040729df35b540fddd1ee2547f6e45e6d",
+      "score_max_abs_error": 0.0024375393986701965,
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.276519775390625,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 24,
+          "score_max_abs_error": 0.0024375393986701965
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.999035041203213
+        ]
+      }
+    },
+    {
+      "fixture": "chelsea-padded",
+      "input_tensor_sha256": "b7a023b7e20e8ad75885397808a2eb76d87c29e656d400853eb07dcecaa112de",
+      "score_max_abs_error": 0.0012753605842590332,
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 4.760833740234375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 17,
+          "score_max_abs_error": 0.0012753605842590332
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9991087418892808
+        ]
+      }
+    }
+  ],
+  "engine_sha256": "f9686380d0c1b32b828fa05dbaeef585f821ff73146a746e111212b172490a66",
+  "model_precision": "FP32 first convolution/activation with original FP32 weights; all later modules FP16; FP16 input and output",
+  "source_sha256": "2191f1b9b986d59644134b06b7f4eea2d370bd424948fc0c31aa19d9a94bdf3b",
+  "scope": "Direct FP32 PyTorch versus TensorRT on retained oracle inputs. Original dense and detection tolerances. CPU analysis, no timing."
+}

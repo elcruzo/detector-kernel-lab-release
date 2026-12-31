@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "fixture": "astronaut",
+      "input_sha256": "f22309ff463ef566bffd5a41b9d9867c5fd9490e9ced354b29d4194820da2033",
+      "all_candidates_exact": true,
+      "updated_input_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "astronaut-padded",
+      "input_sha256": "f64bc53bdc606474e555fffe422852054ac9c7d6d3fb495348f0839753f233b0",
+      "all_candidates_exact": true,
+      "updated_input_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "chelsea",
+      "input_sha256": "2ae870185ec12f23e7f636043c834cdebe3f2a836d0769157047d4fcc3bb71f0",
+      "all_candidates_exact": true,
+      "updated_input_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "chelsea-padded",
+      "input_sha256": "67eba01eaa205339fa7a6a137ad3c42a621e3c14aa215ca3001dc1321c4c4e16",
+      "all_candidates_exact": true,
+      "updated_input_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "astronaut-1080p",
+      "input_sha256": "cd9866b6e24ee304dfccc36136d6d97974f890428230341f76807261b460ab02",
+      "all_candidates_exact": true,
+      "updated_input_exact": true,
+      "detections": 1
+    },
+    {
+      "fixture": "chelsea-1080p",
+      "input_sha256": "c9ea7347ae5cfb5c28aa81c8a2deb03893fac291ce628429069169f2dccdf44e",
+      "all_candidates_exact": true,
+      "updated_input_exact": true,
+      "detections": 1
+    }
+  ],
+  "blocks": 10,
+  "samples": 200,
+  "torch": "2.9.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "cupy": "14.2.0",
+  "source_sha256": "854d9b32ee03fbabdc81e5dc8f650411498e3939ec78362a48bda3d68d235b94",
+  "flex_revision": "ed070adeb0cbc8446eb0bbb68cd5f127e8e8b433",
+  "engine_sha256": "f9686380d0c1b32b828fa05dbaeef585f821ff73146a746e111212b172490a66",
+  "scope": "Serial resident inputs; preprocessing, network, CUDA NMS and final wait. No camera upload or concurrent consumers.",
+  "candidates": {
+    "public": "Synchronous CPG and original TensorRT Consumer; fresh output allocations",
+    "fixed_serial": "Same raw CPG kernel, fixed buffers, wait after preprocessing and network",
+    "fixed_queued": "Same fixed buffers and kernels with only final wait",
+    "graph": "Capture preprocessing and TensorRT; original decode outside graph",
+    "graph_selective": "Same capture with selective FP16 decode outside graph"
+  }
+}

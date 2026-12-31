@@ -1,0 +1,176 @@
+{
+  "scope": "Independent FP32 CPU inference on the saved oracle inputs; no timing",
+  "cases": [
+    {
+      "fixture": "astronaut-1080p",
+      "fp32_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 0.00262451171875,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 59,
+          "score_max_abs_error": 8.046627044677734e-06
+        }
+      },
+      "fp16_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 2.2884521484375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 59,
+          "score_max_abs_error": 0.006318211555480957
+        }
+      },
+      "tensorrt_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.25372314453125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 59,
+          "score_max_abs_error": 0.013154149055480957
+        }
+      }
+    },
+    {
+      "fixture": "astronaut",
+      "fp32_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 0.003814697265625,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 76,
+          "score_max_abs_error": 1.0788440704345703e-05
+        }
+      },
+      "fp16_dense": {
+        "passed": false,
+        "error": "Tensor-likes are not close!\n\nMismatched elements: 1 / 672000 (0.0%)\nGreatest absolute difference: 0.046562761068344116 at index (0, 0, 8229) (up to 0.03 allowed)\nGreatest relative difference: 0.08895572274923325 at index (0, 0, 8229) (up to 0.03 allowed)"
+      },
+      "tensorrt_dense": {
+        "passed": false,
+        "error": "Tensor-likes are not close!\n\nMismatched elements: 2 / 672000 (0.0%)\nGreatest absolute difference: 0.061211198568344116 at index (0, 0, 8229) (up to 0.03 allowed)\nGreatest relative difference: 0.18100664019584656 at index (0, 0, 8206) (up to 0.03 allowed)"
+      },
+      "person_proposal_8229": 0.4768747389316559
+    },
+    {
+      "fixture": "astronaut-padded",
+      "fp32_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 0.0025634765625,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 53,
+          "score_max_abs_error": 2.205371856689453e-06
+        }
+      },
+      "fp16_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.82470703125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 53,
+          "score_max_abs_error": 0.0010905861854553223
+        }
+      },
+      "tensorrt_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 5.5238037109375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 53,
+          "score_max_abs_error": 0.0035810768604278564
+        }
+      }
+    },
+    {
+      "fixture": "chelsea-1080p",
+      "fp32_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 0.00433349609375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 27,
+          "score_max_abs_error": 8.344650268554688e-07
+        }
+      },
+      "fp16_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.03887939453125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 27,
+          "score_max_abs_error": 0.0010490790009498596
+        }
+      },
+      "tensorrt_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.49237060546875,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 27,
+          "score_max_abs_error": 0.0023169517517089844
+        }
+      }
+    },
+    {
+      "fixture": "chelsea",
+      "fp32_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 0.0037841796875,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 24,
+          "score_max_abs_error": 1.7285346984863281e-06
+        }
+      },
+      "fp16_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 2.720733642578125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 24,
+          "score_max_abs_error": 0.01665407419204712
+        }
+      },
+      "tensorrt_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 5.345733642578125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 24,
+          "score_max_abs_error": 0.02342897653579712
+        }
+      }
+    },
+    {
+      "fixture": "chelsea-padded",
+      "fp32_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 0.0030517578125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 17,
+          "score_max_abs_error": 1.3113021850585938e-06
+        }
+      },
+      "fp16_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 2.952728271484375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 17,
+          "score_max_abs_error": 0.0017632842063903809
+        }
+      },
+      "tensorrt_dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.615264892578125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 17,
+          "score_max_abs_error": 0.001103818416595459
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "scope": "Direct saved FP32 PyTorch versus actual TensorRT dense output; unchanged numerical and detection tolerances; CPU analysis, no timing",
+  "cases": [
+    {
+      "fixture": "astronaut-1080p",
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.2532958984375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 59,
+          "score_max_abs_error": 0.013162195682525635
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9986768872883007
+        ]
+      }
+    },
+    {
+      "fixture": "astronaut",
+      "dense": {
+        "passed": false,
+        "error": "Tensor-likes are not close!\n\nMismatched elements: 2 / 672000 (0.0%)\nGreatest absolute difference: 0.06122198700904846 at index (0, 0, 8229) (up to 0.03 allowed)\nGreatest relative difference: 0.18102727830410004 at index (0, 0, 8206) (up to 0.03 allowed)"
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9987963435152848
+        ]
+      },
+      "person_proposal_8229": {
+        "fp32_dense": 0.47686395049095154,
+        "fp16_dense": 0.5234375,
+        "tensorrt_dense": 0.5380859375
+      }
+    },
+    {
+      "fixture": "astronaut-padded",
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 5.523406982421875,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 53,
+          "score_max_abs_error": 0.0035795271396636963
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9986880212975485
+        ]
+      }
+    },
+    {
+      "fixture": "chelsea-1080p",
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.4952392578125,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 27,
+          "score_max_abs_error": 0.00231778621673584
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.998420488634421
+        ]
+      }
+    },
+    {
+      "fixture": "chelsea",
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 5.3469085693359375,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 24,
+          "score_max_abs_error": 0.023430705070495605
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9983594436403588
+        ]
+      }
+    },
+    {
+      "fixture": "chelsea-padded",
+      "dense": {
+        "passed": true,
+        "result": {
+          "box_max_abs_error": 3.616363525390625,
+          "background_box_limit_violations": 0,
+          "relevant_proposals": 17,
+          "score_max_abs_error": 0.001102745532989502
+        }
+      },
+      "detections": {
+        "passed": true,
+        "result": [
+          0.9993140131256332
+        ]
+      }
+    }
+  ]
+}

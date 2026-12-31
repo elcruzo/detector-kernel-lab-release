@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "image": "FLOAT16"
+  },
+  "outputs": {
+    "predictions": "FLOAT16"
+  },
+  "conv_weight_types": {
+    "FLOAT": 1,
+    "FLOAT16": 63
+  },
+  "first_conv": {
+    "name": "/model/model.0/inner/conv/Conv",
+    "weight_type": "FLOAT"
+  }
+}
